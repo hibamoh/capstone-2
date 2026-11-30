@@ -1,4 +1,4 @@
 package com.pluralsight;
 
-public class Recipts {
+public class Receipt {
 }
