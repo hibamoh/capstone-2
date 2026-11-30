@@ -1,7 +1,11 @@
 package com.pluralsight;
 
-public class Sandwich {
+public class Sandwich implements Priceable {
     private SandwichSize size;
     private BreadType breadType;
-    private
+
+    @Override
+    public double getPrice() {
+        return 0;
+    }
 }

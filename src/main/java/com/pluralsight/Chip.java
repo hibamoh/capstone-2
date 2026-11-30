@@ -1,4 +1,8 @@
 package com.pluralsight;
 
-public class Chip {
+public class Chip implements Priceable {
+    @Override
+    public double getPrice() {
+        return 0;
+    }
 }
