@@ -1,6 +1,6 @@
 package com.pluralsight;
 
-import java.util.ArrayList;
+import com.pluralsight.enums.RegularToppings;
 
 public class Toppings {
     private String name;
