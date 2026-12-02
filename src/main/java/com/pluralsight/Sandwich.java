@@ -4,14 +4,13 @@ import com.pluralsight.enums.BreadType;
 import com.pluralsight.enums.SandwichSize;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class Sandwich implements Priceable {
     private SandwichSize size;
     private BreadType breadType;
     private boolean toasted;
-    private ArrayList<Toppings> toppingsList;
-
-
+    private List<Toppings> toppingsList;
 
     @Override
     public double getPrice() {
