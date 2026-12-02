@@ -3,18 +3,18 @@ package com.pluralsight;
 import com.pluralsight.enums.RegularToppings;
 
 public class Toppings {
-    private RegularToppings topping;
+    private RegularToppings regularTopping;
 
     public Toppings(RegularToppings topping) {
-        this.topping = topping;
+        this.regularTopping = topping;
     }
 
-    public RegularToppings getTopping() {
-        return topping;
+    public RegularToppings getRegularTopping() {
+        return regularTopping;
     }
 
-    public void setTopping(RegularToppings topping) {
-        this.topping = topping;
+    public void setRegularTopping(RegularToppings regularTopping) {
+        this.regularTopping = regularTopping;
     }
 }
 
