@@ -29,6 +29,37 @@ public class Meat {
         this.extra = extra;
     }
 
+    /**
+     *
+     * @param size takes the sandwich size from the enum
+     * @return price of the meat depending on the size and if they wanted extra
+     */
+    public double getPrice(SandwichSize size){
+        double price = 0.0;
+
+        switch (size){
+            case SMALL -> {
+                price = 1.0;
+                if(this.extra){
+                    price += 0.50;
+                }
+            }
+            case MEDIUM -> {
+                price = 2.0;
+                if (this.extra){
+                    price += 1.00;
+                }
+            }
+            case LARGE -> {
+                price = 3.00;
+                if (this.extra){
+                    price += 1.50;
+                }
+            }
+
+        }
+        return price;
+    }
 
 }
 
