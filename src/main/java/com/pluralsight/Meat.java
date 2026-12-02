@@ -7,7 +7,6 @@ public class Meat {
     private MeatType meatType;
     private boolean extra;
 
-
     public Meat(MeatType meatType, boolean extra) {
         this.meatType = meatType;
         this.extra = extra;

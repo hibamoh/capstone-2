@@ -6,28 +6,23 @@ import com.pluralsight.enums.RegularToppings;
 import com.pluralsight.enums.SandwichSize;
 
 import java.util.ArrayList;
-import java.util.List;
 
 public class Sandwich implements Priceable {
     private SandwichSize size;
     private BreadType breadType;
     private boolean toasted;
 
+    // these are not in the constructor  because not every sandwich needs this.
     private ArrayList<Toppings> regularToppings = new ArrayList<>();
     private ArrayList<Meat> meats = new ArrayList<>();
     private ArrayList<Cheese> cheeses = new ArrayList<>();
     private ArrayList<Sauce> sauces = new ArrayList<>();
 
-    public Sandwich(SandwichSize size, BreadType breadType, boolean toasted,
-                    ArrayList<Toppings> regularToppings, ArrayList<Meat> meats,
-                    ArrayList<Cheese> cheeses, ArrayList<Sauce> sauces) {
+    public Sandwich(SandwichSize size, BreadType breadType, boolean toasted) {
         this.size = size;
         this.breadType = breadType;
         this.toasted = toasted;
-        this.regularToppings = regularToppings;
-        this.meats = meats;
-        this.cheeses = cheeses;
-        this.sauces = sauces;
+
     }
 //region getters & setters
     public SandwichSize getSize() {
@@ -86,6 +81,44 @@ public class Sandwich implements Priceable {
         this.sauces = sauces;
     }
     //endregion
+
+    public void addMeat(Meat meat){
+        for(Meat m : this.meats){
+            if (m.getMeatType() == meat.getMeatType()){
+                return;
+            }
+        }
+        this.meats.add(meat);
+    }
+
+    public void addCheese(Cheese cheese){
+        for (Cheese c : this.cheeses){
+            if(c.getCheese() == cheese.getCheese()){
+                return;
+            }
+        }
+        this.cheeses.add(cheese);
+    }
+
+    public void addToppings(Toppings toppings){
+        for(Toppings t : regularToppings){
+            if (t.getRegularTopping() == toppings.getRegularTopping()){
+                return;
+            }
+        }
+        this.regularToppings.add(toppings);
+    }
+
+    public void addSauce(Sauce sauce){
+        for (Sauce s : this.sauces){
+            if(s.getSauce() == sauce.getSauce()){
+    return;
+            }
+            this.sauces.add(sauce);
+        }
+    }
+
+
 
     @Override
     public double getPrice() {
