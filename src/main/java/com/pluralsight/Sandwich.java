@@ -114,19 +114,36 @@ public class Sandwich implements Priceable {
             if(s.getSauce() == sauce.getSauce()){
     return;
             }
-            this.sauces.add(sauce);
         }
+        this.sauces.add(sauce);
     }
 
-
+    public double getBasePrice(){
+        double basePrice = 0.0;
+        switch (size){
+            case SMALL -> basePrice = 5.50;
+            case MEDIUM -> basePrice = 7.00;
+            case LARGE -> basePrice = 8.50;
+        }
+        return basePrice;
+    }
 
     @Override
     public double getPrice() {
-        return 0;
+        double total = getBasePrice();
+
+        for(Meat m : meats){
+            total += m.getPrice(size);
+        }
+
+        for (Cheese c: cheeses){
+            total += c.getPrice(size);
+        }
+        return total;
     }
 
-
-
-
-
+    @Override
+    public String toString() {
+        return size + "Sandwich - " + breadType + "toasted?" + toasted + regularToppings + meats + cheeses;
+    }
 }

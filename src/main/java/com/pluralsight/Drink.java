@@ -2,6 +2,7 @@ package com.pluralsight;
 
 import com.pluralsight.enums.DrinkFlavor;
 import com.pluralsight.enums.DrinkSize;
+import com.pluralsight.enums.SandwichSize;
 
 public class Drink implements Priceable {
 private DrinkSize size;
@@ -31,6 +32,21 @@ private DrinkFlavor flavor;
 
     @Override
     public double getPrice() {
-        return 0;
+        double total = 0;
+        switch (size){
+            case SMALL -> total = 2.00;
+            case MEDIUM -> total = 2.50;
+            case LARGE -> total = 3.00;
+            default -> {
+                return 0;
+            }
+        }
+
+        return total;
+    }
+
+    @Override
+    public String toString() {
+        return size + "Drink" + flavor;
     }
 }
