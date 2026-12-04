@@ -7,8 +7,9 @@ public class Sauce {
     private boolean onTheSide;
 
     public Sauce(SauceType sauce,boolean onTheSide) {
-        this.onTheSide = onTheSide;
+
         this.sauce = sauce;
+        this.onTheSide = onTheSide;
     }
 
     public boolean isOnTheSide() {

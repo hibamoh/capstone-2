@@ -57,16 +57,73 @@ public class Main {
 
             switch (userInput){
                 case 1 -> addSandwichToOrder(myScanner,order);
-                case 2 -> {
+                case 2 -> addDrinkToOrder(myScanner,order);
+                case 3 -> addChipToOrder(myScanner,order);
+                case 4 -> getTheBill(myScanner,order);
+                case 0 -> {
                     exit = true;
                     System.out.println("you've got to be kitten me?!");
+
                 }
-                default -> System.out.println("er.. you have to choose 1 or 2.. ");
+                default -> {
+                    System.out.println("er.. you have to choose 1 or 2.. ");
+                    return;
+                }
             }
         } while (!exit);
 
     }
-// dave if you read this please I know this is so long, but i did not have the time to sit there and break it apart
+
+    private static void getTheBill(Scanner myScanner, Order order) {
+    }
+
+    private static void addChipToOrder(Scanner myScanner, Order order) {
+    }
+
+    private static void addDrinkToOrder(Scanner myScanner, Order order) {
+        System.out.println("What size drink would you like..?");
+        System.out.println("1) SMALL 2) MEDIUM 3) LARGE");
+        int sizeInput = myScanner.nextInt();
+        DrinkSize size = null;
+        switch (sizeInput) {
+            case 1 -> size = DrinkSize.SMALL;
+            case 2 -> size = DrinkSize.MEDIUM;
+            case 3 -> size = DrinkSize.LARGE;
+            default -> {
+                System.out.println("please choose 1-3");
+                return;
+            }
+        }
+        System.out.println("What flavor would you like?");
+        System.out.println("""
+                1) Fanta
+                2) Sprite
+                3) Water
+                4) Coke
+                5) Ginger Ale
+                """);
+        int drinkFlavor = myScanner.nextInt();
+        DrinkFlavor flavor = null;
+
+        switch (drinkFlavor){
+            case 1 -> flavor = DrinkFlavor.FANTA;
+            case 2 -> flavor = DrinkFlavor.SPRITE;
+            case 3 -> flavor = DrinkFlavor.WATER;
+            case 4 -> flavor = DrinkFlavor.COKE;
+            case 5 -> flavor = DrinkFlavor.GINGER;
+            default -> {
+                System.out.println("you need to choose a number 1-5");
+                return;
+            }
+        }
+
+    Drink drink = new Drink(size,flavor);
+        order.addItem(drink);
+        System.out.println("your " +flavor+ " drink has been added");
+
+    }
+
+    // dave if you read this please I know this is so long, but i did not have the time to sit there and break it apart
     // given more time I would make separate methods for all the toppings
     private static void addSandwichToOrder(Scanner myScanner, Order order) {
         System.out.println("Select a sandwich size...");
@@ -79,7 +136,10 @@ public class Main {
             case 1 -> size = SandwichSize.SMALL;
             case 2 -> size = SandwichSize.MEDIUM;
             case 3 -> size = SandwichSize.LARGE;
-            default -> System.out.println("please choose 1-3");
+            default -> {
+                System.out.println("please choose 1-3");
+                return;
+            }
         }
         System.out.println("Select a Bread Size...");
         System.out.println("1) White 2) Wheat 3) Rye 4) Wrap ");
@@ -91,7 +151,11 @@ public class Main {
             case 2 -> breadType = BreadType.WHEAT;
             case 3 -> breadType = BreadType.RYE;
             case 4 -> breadType = BreadType.WRAP;
-            default -> System.out.println("please choose 1-4");
+            default -> {
+                System.out.println("please choose 1-4");
+                return;
+            }
+
         }
 
         System.out.println("toasted? (true/false) keep lowercase");
@@ -237,6 +301,7 @@ public class Main {
                     5) Thousand Island
                     6) Vinaigrette
                     7) Au Jus
+                    0) No more sauces
                     """);
 
             int userSauce = myScanner.nextInt();
