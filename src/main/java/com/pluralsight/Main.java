@@ -1,6 +1,7 @@
 package com.pluralsight;
 
 import com.pluralsight.enums.BreadType;
+import com.pluralsight.enums.MeatType;
 import com.pluralsight.enums.SandwichSize;
 
 import java.util.Scanner;
@@ -99,7 +100,41 @@ public class Main {
 
         Sandwich sandwich = new Sandwich(size,breadType,toasted);
 
+        boolean done = false;
 
+        do{
+            System.out.println("""
+                    Meow-bys... we have the meats
+                    1) Steak
+                    2) Ham
+                    3) Salam-i
+                    4) Roast Beef
+                    5) Chicken
+                    6) Bacon (Turkey)
+                    0) No more meats
+                    """);
+
+            int meatInput = myScanner.nextInt();
+            MeatType meatType = null;
+
+            switch (meatInput){
+                case 1 -> meatType = MeatType.STEAK;
+                case 2 -> meatType = MeatType.HAM;
+                case 3 -> meatType = MeatType.SALAMI;
+                case 4 -> meatType = MeatType.ROAST_BEEF;
+                case 5 -> meatType = MeatType.CHICKEN;
+                case 6 -> meatType = MeatType.BACON;
+                case 0 -> done= true;
+                default -> System.out.println("invalid selection, choose 0-6");
+            }
+
+            System.out.println("Would you like extra?" + meatType +"? (true/false)");
+            boolean extra = myScanner.nextBoolean();
+
+            Meat meat = new Meat(meatType,extra);
+            sandwich.addMeat(meat);
+
+        } while (!done);
     }
 
 
