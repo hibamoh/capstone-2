@@ -81,10 +81,10 @@ public class Sandwich implements Priceable {
         this.sauces = sauces;
     }
     //endregion
-
+// takes in Meat object + iterates through the existing list of meats
     public void addMeat(Meat meat){
         for(Meat m : this.meats){
-            if (m.getMeatType() == meat.getMeatType()){
+            if (m.getMeatType() == meat.getMeatType()){ // prevents duplicates
                 return;
             }
         }
@@ -142,6 +142,8 @@ public class Sandwich implements Priceable {
         return total;
     }
 
+    // string representation of the sandwich
+    // toString is a method inherited from java object class
     @Override
     public String toString() {
         String result = size + " " + breadType;
