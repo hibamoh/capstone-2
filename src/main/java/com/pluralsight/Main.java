@@ -66,8 +66,8 @@ public class Main {
         } while (!exit);
 
     }
-// dave if you read this please i know this is so long, but i did not have the time to sit there and break it apart
-    // given more time i would make separate methods for all the toppings
+// dave if you read this please I know this is so long, but i did not have the time to sit there and break it apart
+    // given more time I would make separate methods for all the toppings
     private static void addSandwichToOrder(Scanner myScanner, Order order) {
         System.out.println("Select a sandwich size...");
         System.out.println("1) Small \n" +
@@ -95,7 +95,7 @@ public class Main {
         }
 
         System.out.println("toasted? (true/false) keep lowercase");
-        boolean toasted = myScanner.hasNextBoolean();
+        boolean toasted = myScanner.nextBoolean();
 
         Sandwich sandwich = new Sandwich(size,breadType,toasted);
 
@@ -123,8 +123,14 @@ public class Main {
                 case 4 -> meatType = MeatType.ROAST_BEEF;
                 case 5 -> meatType = MeatType.CHICKEN;
                 case 6 -> meatType = MeatType.BACON;
-                case 0 -> done= true;
-                default -> System.out.println("invalid selection, choose 0-6");
+                case 0 -> {
+                    done= true;
+                    continue;
+                }
+                default -> {
+                    System.out.println("invalid selection, choose 0-6");
+                    continue;
+                }
             }
 
             System.out.println("Would you like extra?" + meatType +"? (true/false)");
@@ -155,8 +161,14 @@ public class Main {
                 case 2 -> cheeseType = CheeseType.PROVOLONE;
                 case 3 -> cheeseType = CheeseType.CHEDDAR;
                 case 4 -> cheeseType = CheeseType.SWISS;
-                case 0 -> done= true;
-                default -> System.out.println("invalid selection, choose 0-4");
+                case 0 -> {
+                    done= true;
+                    continue;
+                }
+                default -> {
+                    System.out.println("invalid selection, choose 0-4");
+                    continue;
+                }
             }
 
             System.out.println("Would you like extra?" + cheeseType +"? (true/false)");
@@ -198,8 +210,14 @@ public class Main {
                 case 7 -> toppingType = RegularToppings.PICKLES;
                 case 8 -> toppingType = RegularToppings.GUACAMOLE;
                 case 9 -> toppingType = RegularToppings.MUSHROOMS;
-                case 0 -> done= true;
-                default -> System.out.println("invalid selection, choose 0-9");
+                case 0 -> {
+                    done= true;
+                    continue;
+                }
+                default -> {
+                    System.out.println("invalid selection, choose 0-9");
+                    continue;
+                }
             }
 
             Toppings toppings = new Toppings(toppingType);
@@ -233,8 +251,14 @@ public class Main {
                 case 5 -> sauceType = SauceType.THOUSAND_ISLAND;
                 case 6 -> sauceType = SauceType.VINAIGRETTE;
                 case 7 -> sauceType = SauceType.AU_JUS;
-                case 0 -> done= true;
-                default -> System.out.println("invalid selection, choose 0-7");
+                case 0 -> {
+                    done= true;
+                    continue;
+                }
+                default -> {
+                    System.out.println("invalid selection, choose 0-7");
+                    continue;
+                }
             }
 
             System.out.println("do you want sauce on the side? (true/false) ");
@@ -247,7 +271,8 @@ public class Main {
 
         } while (!done);
 
-
+    order.addItem(sandwich);
+        System.out.println("your sandwich was added!");
 
     }
 

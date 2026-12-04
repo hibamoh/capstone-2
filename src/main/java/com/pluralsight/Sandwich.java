@@ -176,16 +176,7 @@ public class Sandwich implements Priceable {
             }
         }
 
-        if (!sauces.isEmpty()) {
-            result += ", Cheese: ";
-            for (int i = 0; i < sauces.size(); i++) {
-                result += sauces.get(i).getSauce().name();
 
-                if (i < sauces.size() - 1) {
-                    result += ", ";
-                }
-            }
-        }
 
         if (!regularToppings.isEmpty()) {
             result += ", Regular Toppings: ";
