@@ -1,8 +1,6 @@
 package com.pluralsight;
 
-import com.pluralsight.enums.BreadType;
-import com.pluralsight.enums.MeatType;
-import com.pluralsight.enums.SandwichSize;
+import com.pluralsight.enums.*;
 
 import java.util.Scanner;
 
@@ -68,7 +66,8 @@ public class Main {
         } while (!exit);
 
     }
-
+// dave if you read this please i know this is so long, but i did not have the time to sit there and break it apart
+    // given more time i would make separate methods for all the toppings
     private static void addSandwichToOrder(Scanner myScanner, Order order) {
         System.out.println("Select a sandwich size...");
         System.out.println("1) Small \n" +
@@ -135,7 +134,112 @@ public class Main {
             sandwich.addMeat(meat);
 
         } while (!done);
-    }
+// cheese
+        done = false;
+
+        do{
+            System.out.println("""
+                    Are my jokes too cheesy?
+                    1) American
+                    2) Provolone
+                    3) Cheddar
+                    4) Swiss
+                    0) No more cheese
+                    """);
+
+            int cheeseInput = myScanner.nextInt();
+            CheeseType cheeseType = null;
+
+            switch (cheeseInput){
+                case 1 -> cheeseType = CheeseType.AMERICAN;
+                case 2 -> cheeseType = CheeseType.PROVOLONE;
+                case 3 -> cheeseType = CheeseType.CHEDDAR;
+                case 4 -> cheeseType = CheeseType.SWISS;
+                case 0 -> done= true;
+                default -> System.out.println("invalid selection, choose 0-4");
+            }
+
+            System.out.println("Would you like extra?" + cheeseType +"? (true/false)");
+            boolean extra = myScanner.nextBoolean();
+
+            Cheese cheese = new Cheese(cheeseType,extra);
+            sandwich.addCheese(cheese);
+
+        } while (!done);
+
+        // reg toppings
+
+        done = false;
+        do{
+            System.out.println("""
+                    The regular degulars
+                    1) Lettuce
+                    2) Peppers
+                    3) Onions
+                    4) Tomatoes
+                    5) Jalapenos
+                    6) Cucumbers
+                    7) Pickles
+                    8) Guacamole
+                    9) Mushrooms
+                    0) No more toppings
+                    """);
+
+            int regTopping = myScanner.nextInt();
+            RegularToppings toppingType = null;
+
+            switch (regTopping){
+                case 1 -> toppingType = RegularToppings.LETTUCE;
+                case 2 -> toppingType = RegularToppings.PEPPERS;
+                case 3 -> toppingType = RegularToppings.ONIONS;
+                case 4 -> toppingType = RegularToppings.TOMATOES;
+                case 5 -> toppingType = RegularToppings.JALAPENOS;
+                case 6 -> toppingType = RegularToppings.CUCUMBERS;
+                case 7 -> toppingType = RegularToppings.PICKLES;
+                case 8 -> toppingType = RegularToppings.GUACAMOLE;
+                case 9 -> toppingType = RegularToppings.MUSHROOMS;
+                case 0 -> done= true;
+                default -> System.out.println("invalid selection, choose 0-9");
+            }
+
+    } while (!done);
+
+        // sauces
+        done = false;
+        do{
+            System.out.println("""
+                    I'm saucy.
+                    1) Mayo
+                    2) Mustard
+                    3) Ketchup
+                    4) Italian
+                    5) Thousand Island
+                    6) Vinaigrette
+                    7) Au Jus
+                    """);
+
+            int userSauce = myScanner.nextInt();
+            SauceType sauceType = null;
+
+
+            switch (userSauce){
+                case 1 -> sauceType = SauceType.MAYO;
+                case 2 -> sauceType = SauceType.MUSTARD;
+                case 3 -> sauceType = SauceType.KETCHUP;
+                case 4 -> sauceType = SauceType.ITALIAN;
+                case 5 -> sauceType = SauceType.THOUSAND_ISLAND;
+                case 6 -> sauceType = SauceType.VINAIGRETTE;
+                case 7 -> sauceType = SauceType.AU_JUS;
+                case 0 -> done= true;
+                default -> System.out.println("invalid selection, choose 0-7");
+            }
+
+        } while (!done);
+
+
+}
+
+
 
 
 }
