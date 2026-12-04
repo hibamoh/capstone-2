@@ -203,6 +203,7 @@ public class Main {
             }
 
             Toppings toppings = new Toppings(toppingType);
+            sandwich.addToppings(toppings);
 
         } while (!done);
 
@@ -236,10 +237,19 @@ public class Main {
                 default -> System.out.println("invalid selection, choose 0-7");
             }
 
+            System.out.println("do you want sauce on the side? (true/false) ");
+            boolean sauceOnTheSide;
+            sauceOnTheSide = myScanner.nextBoolean();
+
+            Sauce sauce = new Sauce(sauceType,sauceOnTheSide);
+            sandwich.addSauce(sauce);
+
+
         } while (!done);
 
 
-}
+
+    }
 
 
 

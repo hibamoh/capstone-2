@@ -6,14 +6,17 @@ public class Sauce {
     private SauceType sauce;
     private boolean onTheSide;
 
-    public Sauce(boolean onTheSide, SauceType sauce) {
+    public Sauce(SauceType sauce,boolean onTheSide) {
         this.onTheSide = onTheSide;
         this.sauce = sauce;
     }
 
-    public Sauce(SauceType sauce, boolean onTheSide) {
-        this.sauce = sauce;
+    public boolean isOnTheSide() {
+        return onTheSide;
+    }
 
+    public void setOnTheSide(boolean onTheSide) {
+        this.onTheSide = onTheSide;
     }
 
     public SauceType getSauce() {

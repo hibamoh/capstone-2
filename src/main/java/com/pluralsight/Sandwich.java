@@ -200,8 +200,14 @@ public class Sandwich implements Priceable {
 
         if (!sauces.isEmpty()) {
             result += ", Sauces: ";
+
             for (int i = 0; i < sauces.size(); i++) {
+
                 result += sauces.get(i).getSauce().name();
+
+                if (sauces.get(i).isOnTheSide()) {
+                    result += " (On the side)";
+                }
 
                 if (i < sauces.size() - 1) {
                     result += ", ";
