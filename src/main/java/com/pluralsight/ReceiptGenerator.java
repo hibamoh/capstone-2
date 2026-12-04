@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import com.pluralsight.enums.*;
 
 public class ReceiptGenerator {
     public void saveOrder(Order order){
@@ -13,7 +14,7 @@ public class ReceiptGenerator {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd-HH-mm-ss");
 
         String dateTime = now.format(formatter);
-        String fileName = "/receipts" + dateTime + ".txt";
+        String fileName = "receipts/" + dateTime + ".txt";
 
         String receiptContent = "";
 
@@ -37,9 +38,10 @@ public class ReceiptGenerator {
         try {
             FileWriter fileWriter = new FileWriter(fileName);
                 fileWriter.write(receiptContent);
-            System.out.println("your purr-chase was saved! check " + fileName +"to see it");
+                fileWriter.close();
+            System.out.println("your purr-chase was saved! check " + fileName + " " +"to see it");
         } catch (IOException e) {
-            System.out.println("yeowwch.. there was an error saving the receipt... " + e.getMessage());
+            System.out.println("yeowwch.. there was an error saving the receipt... " +" " + e.getMessage());
         }
     }
 
