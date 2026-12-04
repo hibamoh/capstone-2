@@ -202,7 +202,9 @@ public class Main {
                 default -> System.out.println("invalid selection, choose 0-9");
             }
 
-    } while (!done);
+            Toppings toppings = new Toppings(toppingType);
+
+        } while (!done);
 
         // sauces
         done = false;
