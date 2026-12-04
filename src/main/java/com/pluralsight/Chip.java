@@ -1,10 +1,13 @@
 package com.pluralsight;
 
+import com.pluralsight.enums.ChipType;
+
 public class Chip implements Priceable {
 
-    private String chipType;
+    private ChipType chipType;
 
-    public Chip(String chipType) {
+
+    public Chip(ChipType chipType) {
         this.chipType = chipType;
     }
 

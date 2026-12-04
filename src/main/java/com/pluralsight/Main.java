@@ -78,6 +78,30 @@ public class Main {
     }
 
     private static void addChipToOrder(Scanner myScanner, Order order) {
+        System.out.println("""
+                Which chip would you like?
+                1) Doritos
+                2) Lays
+                3) Popcorn
+                4) Sun Chips
+                """);
+        int userChip = myScanner.nextInt();
+        ChipType chipType = null;
+        switch (userChip){
+            case 1 -> chipType = ChipType.DORITOS;
+            case 2 -> chipType = ChipType.LAYS;
+            case 3 -> chipType = ChipType.POPCORN;
+            case 4 -> chipType = ChipType.SUN_CHIPS;
+            default -> {
+                System.out.println("choose 1-4 silly");
+                return;
+            }
+        }
+        Chip chip = new Chip(chipType);
+        order.addItem(chip);
+        System.out.println("your chip has been added");
+
+        // DORITOS,LAYS,POPCORN,SUN_CHIPS
     }
 
     private static void addDrinkToOrder(Scanner myScanner, Order order) {
