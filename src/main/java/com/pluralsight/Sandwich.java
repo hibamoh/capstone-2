@@ -144,6 +144,60 @@ public class Sandwich implements Priceable {
 
     @Override
     public String toString() {
-        return size + "Sandwich - " + breadType + "toasted?" + toasted + regularToppings + meats + cheeses;
+        String result = size + " " + breadType;
+
+        if(!meats.isEmpty()){ // if there is something in the meats arraylist
+            result += ", Meats: "; // add it to the final result
+
+            for(int i = 0; i < meats.size(); i++){
+                result += meats.get(i).getMeatType().name();
+
+                if(i < meats.size() -1){ // essentially it will keep adding a comma up until the point the index is bigger than the size
+                    result += ", ";
+                }
+            }
+
+
+        }
+        // adds cheeses if there are any
+        if (!cheeses.isEmpty()) {
+            result += ", Cheeses: ";
+            for (int i = 0; i < cheeses.size(); i++) {
+                result += cheeses.get(i).getCheese().name();
+                if (cheeses.get(i).isExtra()) {
+                    result += "(Extra)";
+                }
+                // Add comma if it's not the last item
+                if (i < cheeses.size() - 1) {
+                    result += ", ";
+                }
+            }
+        }
+
+        if (!sauces.isEmpty()) {
+            result += ", Cheese: ";
+            for (int i = 0; i < sauces.size(); i++) {
+                result += sauces.get(i).getSauce().name();
+
+                if (i < sauces.size() - 1) {
+                    result += ", ";
+                }
+            }
+        }
+
+        if (!regularToppings.isEmpty()) {
+            result += ", Regular Toppings: ";
+            for (int i = 0; i < regularToppings.size(); i++) {
+                result += regularToppings.get(i).getRegularTopping().name();
+
+                if (i < regularToppings.size() - 1) {
+                    result += ", ";
+                }
+            }
+        }
+
+        return result;
+
     }
+
 }

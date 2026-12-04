@@ -47,6 +47,6 @@ private DrinkFlavor flavor;
 
     @Override
     public String toString() {
-        return size + "Drink" + flavor;
+        return size + "Drink - " + flavor;
     }
 }

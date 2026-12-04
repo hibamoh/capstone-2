@@ -17,7 +17,7 @@ public class Order {
     }
 
     public ArrayList<Priceable> getItems(){
-        return new ArrayList<>(this.items);
+        return items;
 
     }
     public double getTotalPrice(){
