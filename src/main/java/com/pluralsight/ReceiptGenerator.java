@@ -21,7 +21,7 @@ public class ReceiptGenerator {
         receiptContent += "₊˚ ✧ ━━━━⊱⋆⊰━━━━ ✧ ₊˚\n";
         receiptContent += "Meow & Munch\n";
         receiptContent += "Date: " + now.format(DateTimeFormatter.ofPattern("yyyy-MM-dd-HH-mm-ss \n"));
-        receiptContent += String.format("%-30s %10s%n", "Item", "Price");
+        receiptContent += String.format("%-30s %10s%n", "Item", "Price"); //left-aligned w 30 spaces, $, price right-aligned w 9 characters
         receiptContent += "⊹₊˚‧︵‿₊⊱·✶·⊰₊‿︵‧˚₊⊹\n";
 
         ArrayList<Priceable> items = order.getItems();
