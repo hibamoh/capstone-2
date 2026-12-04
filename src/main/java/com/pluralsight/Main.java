@@ -75,6 +75,8 @@ public class Main {
     }
 
     private static void getTheBill(Scanner myScanner, Order order) {
+        ReceiptGenerator generator = new ReceiptGenerator();
+        generator.saveOrder(order);
     }
 
     private static void addChipToOrder(Scanner myScanner, Order order) {
